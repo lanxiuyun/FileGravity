@@ -1,0 +1,12 @@
+127.0.0.1
+
+*.vsix
+out
+node_modules
+favorites-localization
+
+package.nls.*.json
+package-lock.json
+
+.DS_Store
+.gitnexus

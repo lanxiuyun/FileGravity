@@ -1,0 +1,335 @@
+{
+  "name": "file-gravity",
+  "displayName": "FileGravity",
+  "description": "Mark resources (files or folders, local and remote) in FileGravity, so they can be easily accessed.",
+  "version": "26.4.14",
+  "publisher": "lanxiuyun",
+  "engines": {
+    "vscode": "^1.68.0"
+  },
+  "scripts": {
+    "watch": "tsc -watch -p ./",
+    "build": "gulp build",
+    "pub": "gulp publish",
+    "clean": "gulp clean",
+    "pk": "gulp package"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "images/favorites.png",
+  "bugs": {
+    "url": "https://github.com/lanxiuyun/FileGravity/issues",
+    "email": "lanxiuyun@qq.com"
+  },
+  "homepage": "https://github.com/lanxiuyun/FileGravity/blob/master/README.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lanxiuyun/FileGravity.git"
+  },
+  "activationEvents": [
+    "onCommand:favorites.addToFavorites",
+    "onView:favorites",
+    "onView:favorites-full-view"
+  ],
+  "license": "GPL-3.0",
+  "main": "./out/index.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "FileGravity",
+      "properties": {
+        "favorites.resources": {
+          "type": "array",
+          "default": [],
+          "description": "Resources marked in FileGravity"
+        },
+        "favorites.sortOrder": {
+          "type": "string",
+          "enum": [
+            "ASC",
+            "DESC",
+            "MANUAL"
+          ],
+          "default": "ASC",
+          "description": "Specify an order for all FileGravity items"
+        },
+        "favorites.currentGroup": {
+          "type": "string",
+          "default": "Default",
+          "description": "The name of current group"
+        },
+        "favorites.groups": {
+          "type": "array",
+          "default": [
+            "Default"
+          ],
+          "description": "The names of all groups in the workspace"
+        },
+        "favorites.saveSeparated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to save marked resources in separate .vscfavoriterc"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "favorites-explorer",
+          "title": "%view.favorites.title%",
+          "icon": "$(heart)"
+        }
+      ]
+    },
+    "views": {
+      "favorites-explorer": [
+        {
+          "id": "favorites-full-view",
+          "name": "%view.favorites.title%"
+        }
+      ],
+      "explorer": [
+        {
+          "id": "favorites",
+          "name": "%view.favorites.title%"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "favorites.addToFavorites",
+          "group": "favorites"
+        },
+        {
+          "command": "favorites.deleteFavorite",
+          "group": "favorites"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "favorites.addToFavorites",
+          "group": "favorites"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "favorites.nav.refresh",
+          "when": "view in ext:allFavoriteViews",
+          "group": "navigation"
+        },
+        {
+          "command": "favorites.group.newGroup",
+          "when": "view in ext:allFavoriteViews",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "favorites.newFile",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /^resource.dir$|^resourceChild.dir$|^uri.resource.dir$|^uri.resourceChild.dir$/",
+          "group": "1_create@0"
+        },
+        {
+          "command": "favorites.newFolder",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /^resource.dir$|^resourceChild.dir$|^uri.resource.dir$|^uri.resourceChild.dir$/",
+          "group": "1_create@1"
+        },
+        {
+          "command": "favorites.sep2",
+          "when": "view in ext:allFavoriteViews",
+          "group": "1_create@100"
+        },
+        {
+          "command": "favorites.copy",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /^resource|^uri.resource/",
+          "group": "2_common@2"
+        },
+        {
+          "command": "favorites.copyPath",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /^resource|^uri.resource/",
+          "group": "2_common@3"
+        },
+        {
+          "command": "favorites.copyRelativePath",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /^resource|^uri.resource/",
+          "group": "2_common@4"
+        },
+        {
+          "command": "favorites.sep3",
+          "when": "view in ext:allFavoriteViews",
+          "group": "2_common@100"
+        },
+        {
+          "command": "favorites.openInTerminal",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /^resource|^uri.resource/",
+          "group": "2_common@5"
+        },
+        {
+          "command": "favorites.revealInExplorer",
+          "when": "isWindows && view in ext:allFavoriteViews && viewItem =~ /^resource|^uri.resource/",
+          "group": "2_common@6"
+        },
+        {
+          "command": "favorites.revealInFinder",
+          "when": "isMac && view in ext:allFavoriteViews && viewItem =~ /^resource|^uri.resource/",
+          "group": "2_common@6"
+        },
+        {
+          "command": "favorites.sep4",
+          "when": "view in ext:allFavoriteViews",
+          "group": "3_operation@0"
+        },
+        {
+          "command": "favorites.rename",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /^resource|^uri.resource/",
+          "group": "3_operation@1"
+        },
+        {
+          "command": "favorites.delete",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /^resource|^uri.resource/",
+          "group": "3_operation@2"
+        },
+        {
+          "command": "favorites.deleteFavorite",
+          "when": "view in ext:allFavoriteViews && viewItem =~ /resource(.dir)?$/",
+          "group": "3_operation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "favorites.nav.refresh",
+          "when": "false"
+        },
+        {
+          "command": "favorites.nav.sort",
+          "when": "false"
+        },
+        {
+          "command": "favorites.revealInOS.mac",
+          "when": "false"
+        },
+        {
+          "command": "favorites.revealInOS.windows",
+          "when": "false"
+        },
+        {
+          "command": "favorites.revealInOS.other",
+          "when": "false"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "favorites.newFile",
+        "title": "%command.favorites.newFile%"
+      },
+      {
+        "command": "favorites.newFolder",
+        "title": "%command.favorites.newFolder%"
+      },
+      {
+        "command": "favorites.cut",
+        "title": "%command.favorites.cut%"
+      },
+      {
+        "command": "favorites.copy",
+        "title": "%command.favorites.copy%"
+      },
+      {
+        "command": "favorites.copyPath",
+        "title": "%command.favorites.copyPath%"
+      },
+      {
+        "command": "favorites.copyRelativePath",
+        "title": "%command.favorites.copyRelativePath%"
+      },
+      {
+        "command": "favorites.openInTerminal",
+        "title": "%command.favorites.openInTerminal%"
+      },
+      {
+        "command": "favorites.revealInExplorer",
+        "title": "%command.favorites.revealInExplorer%"
+      },
+      {
+        "command": "favorites.revealInFinder",
+        "title": "%command.favorites.revealInFinder%"
+      },
+      {
+        "command": "favorites.rename",
+        "title": "%command.favorites.rename%"
+      },
+      {
+        "command": "favorites.delete",
+        "title": "%command.favorites.delete%"
+      },
+      {
+        "command": "favorites.nav.refresh",
+        "title": "%command.favorites.refresh%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "favorites.nav.sort",
+        "title": "%command.favorites.sort%",
+        "icon": {
+          "dark": "images/sort_black.svg",
+          "light": "images/sort_light.svg"
+        }
+      },
+      {
+        "command": "favorites.group.changeGroup",
+        "title": "%command.favorites.changeGroup%",
+        "icon": {
+          "dark": "images/switch_group_black.svg",
+          "light": "images/switch_group_light.svg"
+        }
+      },
+      {
+        "command": "favorites.group.newGroup",
+        "title": "%command.favorites.newGroup%",
+        "icon": {
+          "dark": "images/new_group_black.svg",
+          "light": "images/new_group_light.svg"
+        }
+      },
+      {
+        "command": "favorites.addToFavorites",
+        "title": "%command.favorites.addtofavorites%"
+      },
+      {
+        "command": "favorites.deleteFavorite",
+        "title": "%command.favorites.deletefavorite%"
+      },
+      {
+        "command": "favorites.revealInOS.mac",
+        "title": "%command.favorites.revealInOS.mac%"
+      },
+      {
+        "command": "favorites.revealInOS.windows",
+        "title": "%command.favorites.revealInOS.windows%"
+      },
+      {
+        "command": "favorites.revealInOS.other",
+        "title": "%command.favorites.revealInOS.other%"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^18.11.17",
+    "@types/vscode": "^1.68.0",
+    "@vscode/vsce": "^2.16.0",
+    "del": "^7.0.0",
+    "event-stream": "^4.0.1",
+    "gulp": "^4.0.2",
+    "gulp-rename": "^2.0.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-typescript": "^6.0.0-alpha.1",
+    "run-sequence": "^2.2.1",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "nconf": "^0.12.0"
+  }
+}

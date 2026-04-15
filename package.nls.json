@@ -1,0 +1,23 @@
+{
+  "command.favorites.addtofavorites": "Add to FileGravity",
+  "command.favorites.deletefavorite": "Remove from FileGravity",
+  "command.favorites.refresh": "Refresh",
+  "command.favorites.sort": "Toggle Sort",
+  "command.favorites.revealInOS.mac": "Reveal in Finder",
+  "command.favorites.revealInOS.windows": "Reveal in File Explorer",
+  "command.favorites.revealInOS.other": "Open Containing Folder",
+  "command.favorites.changeGroup": "Change Current Group",
+  "command.favorites.newGroup": "Create New Group",
+  "view.favorites.title": "FileGravity",
+  "command.favorites.newFile": "New File",
+  "command.favorites.newFolder": "New Folder",
+  "command.favorites.cut": "Cut",
+  "command.favorites.copy": "Copy",
+  "command.favorites.copyPath": "Copy Path",
+  "command.favorites.copyRelativePath": "Copy Relative Path",
+  "command.favorites.openInTerminal": "Open in Terminal",
+  "command.favorites.revealInExplorer": "Reveal in Explorer",
+  "command.favorites.revealInFinder": "Reveal in Finder",
+  "command.favorites.rename": "Rename",
+  "command.favorites.delete": "Delete"
+}
